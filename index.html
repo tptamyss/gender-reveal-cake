@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🎂 Sweet Slice: Gender Reveal Cake</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffdfbf 0%, #ffc9a9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Quicksand', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .app-card {
+      background: rgba(255, 248, 235, 0.95);
+      backdrop-filter: blur(2px);
+      border-radius: 64px 64px 80px 80px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 8px #fff8f0, 0 0 0 12px #f7bc6d;
+      max-width: 700px;
+      width: 100%;
+      padding: 2rem 1.8rem 2.5rem;
+      text-align: center;
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlide 0.4s ease-out;
+    }
+
+    .active-section {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cake-icon {
+      font-size: 5.5rem;
+      filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.2));
+      display: inline-block;
+      animation: gentleFloat 2s infinite ease-in-out;
+    }
+
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #b45f2b, #e6934b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .sub {
+      color: #b45f2b;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+
+    label {
+      font-weight: 700;
+      color: #a34e1c;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      border: 2px solid #ffcf9a;
+      border-radius: 60px;
+      background: #fffef7;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #e68a2e;
+      box-shadow: 0 0 0 3px rgba(230, 138, 46, 0.2);
+    }
+
+    .btn {
+      background: #ffa559;
+      border: none;
+      padding: 12px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #9b4a1a;
+      transition: 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #9b4a1a;
+    }
+
+    .loader-container {
+      background: #fff0e0;
+      border-radius: 48px;
+      padding: 2rem 1rem;
+      margin: 1rem 0;
+    }
+
+    .mixing-bowl {
+      font-size: 4rem;
+      display: inline-block;
+      animation: stir 1.2s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes stir {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg) scale(1.05); }
+      75% { transform: rotate(-15deg) scale(1.02); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .progress-steps {
+      margin-top: 1.5rem;
+      background: #ffddb0;
+      border-radius: 40px;
+      height: 14px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #e67e22;
+      border-radius: 40px;
+      transition: width 0.25s linear;
+    }
+
+    .baking-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #b45a2c;
+      margin: 1rem 0;
+    }
+
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Knife cursor over the cake image */
+    #cakeImage {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 28px;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><polygon points="22,2 28,8 12,28 6,22" fill="%23b0b5b9" stroke="%235a5e62" stroke-width="1.2"/><polygon points="5,21 11,27 2,30" fill="%23876b4a" stroke="%233e2c1a" stroke-width="1"/><rect x="16" y="16" width="9" height="3" transform="rotate(45,20,17)" fill="%239e7b5c" /><circle cx="24" cy="8" r="1.5" fill="%23d4d4d4"/></svg>') 16 8, crosshair !important;
+    }
+
+    #cakeImage:active {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><polygon points="22,2 28,8 12,28 6,22" fill="%23e0b35e" stroke="%238b3c0c" stroke-width="1.5"/><polygon points="5,21 11,27 2,30" fill="%23b87c4a" stroke="%233e2c1a" stroke-width="1"/><rect x="16" y="16" width="9" height="3" transform="rotate(45,20,17)" fill="%23cf9f72" /><circle cx="24" cy="8" r="1.8" fill="%23f0c0a0"/></svg>') 16 8, grabbing !important;
+    }
+
+    .cut-hint {
+      background: #ffefdb;
+      padding: 8px 16px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #b4521c;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .modal.active-modal {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: #fff6ed;
+      padding: 2rem 2rem 1.8rem;
+      border-radius: 48px;
+      text-align: center;
+      max-width: 320px;
+      width: 80%;
+      border: 2px solid #ffbc7a;
+    }
+
+    .modal-content h2 {
+      font-size: 2.2rem;
+      margin: 0.5rem 0;
+    }
+
+    .modal-close {
+      background: #e68a2e;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: white;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    footer {
+      font-size: 0.75rem;
+      margin-top: 2rem;
+      color: #b46f3a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-card">
+  <!-- SECTION 1: LANDING -->
+  <div id="landingSection" class="section active-section">
+    <div class="cake-icon">🎂</div>
+    <h1>Gender Reveal Cake</h1>
+    <div class="sub">cat cai nay khi sap co con</div>
+    <button id="startBtn" class="btn">✨ YIPEE ✨</button>
+  </div>
+
+  <!-- SECTION 2: MOM & DAD NAMES -->
+  <div id="namesSection" class="section">
+    <div class="cake-icon">👩‍❤️‍👨</div>
+    <h1>Ghi ten bo va ten me</h1>
+    <div class="input-group">
+      <label>👩 Ten me</label>
+      <input type="text" id="momName" placeholder="vi du: me may beo" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>👨 Ten bo</label>
+      <input type="text" id="dadName" placeholder="vi du: bo may gay" autocomplete="off">
+    </div>
+    <button id="continueToMixBtn" class="btn">🎂 ok xong r! 🎂</button>
+  </div>
+
+  <!-- SECTION 3: LOADING / MIXING & BAKING -->
+  <div id="loadingSection" class="section">
+    <div class="loader-container">
+      <div class="mixing-bowl">🥣✨</div>
+      <div class="baking-text" id="bakingStatusText">cooking like a chef</div>
+      <div class="progress-steps">
+        <div class="progress-fill" id="bakingProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CAKE CUTTING PROCESS (using an image) -->
+  <div id="cakeSection" class="section">
+    <div class="cake-stage">
+      <img id="cakeImage" src="cake.jpg" alt="Gender reveal cake" style="width:100%; max-width:500px; height:auto; border-radius:28px;">
+      <div class="cut-hint">
+        🔪 <strong>an vao de cat di nhanh len</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL for reveal message -->
+<div id="revealModal" class="modal">
+  <div class="modal-content">
+    <div id="modalEmoji" style="font-size:3rem;">🎉</div>
+    <h2 id="modalGenderTitle">chuan bi r</h2>
+
+    <div id="modalMessage" style="margin-top: 10px; font-size: 1rem; color: #7a3e1d;"></div>
+
+    <button class="modal-close" id="closeModalBtn">
+      Haha m da co em be r con l
+    </button>
+  </div>
+</div>
+
+<script>
+  // ----- DOM elements -----
+  const landingSec = document.getElementById('landingSection');
+  const namesSec = document.getElementById('namesSection');
+  const loadingSec = document.getElementById('loadingSection');
+  const cakeSec = document.getElementById('cakeSection');
+  const startBtn = document.getElementById('startBtn');
+  const continueMixBtn = document.getElementById('continueToMixBtn');
+  const momInput = document.getElementById('momName');
+  const dadInput = document.getElementById('dadName');
+  const bakingStatusSpan = document.getElementById('bakingStatusText');
+  const progressFill = document.getElementById('bakingProgress');
+  const cakeImage = document.getElementById('cakeImage');
+  const modal = document.getElementById('revealModal');
+  const modalEmoji = document.getElementById('modalEmoji');
+  const modalGenderTitle = document.getElementById('modalGenderTitle');
+  const modalMessage = document.getElementById('modalMessage');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  // ----- global variables -----
+  let bgMusic = null;
+  let currentMomName = '';
+  let currentDadName = '';
+  let cakeCut = false;       // prevent multiple reveals
+  let loadingTimeout = null;
+
+  // ----- random gender -----
+  function getRandomGender() {
+    return Math.random() < 0.5 ? 'boy' : 'girl';
+  }
+
+  // ----- show modal with random gender result -----
+  function showGenderReveal() {
+    if (cakeCut) return;
+    const gender = getRandomGender();
+    const isBoy = (gender === 'boy');
+    const displayGender = isBoy ? "ÔN ƯỜNG" : "ÌNH A";
+    const emoji = isBoy ? "𓃶𓃵" : "(^🐽^)";
+    const messageText = `Chuc mung mom ${currentMomName} & bo ${currentDadName}, con cho n dang den vs m hahahaha`;
+    
+    modalEmoji.innerText = emoji;
+    modalGenderTitle.innerHTML = `It's a ${displayGender}!`;
+    modalGenderTitle.style.color = isBoy ? "#3b82f6" : "#f472b6";
+    modalMessage.innerText = messageText;
+    modal.classList.add('active-modal');
+    cakeCut = true;
+  }
+
+  // ----- handle cake click/tap -----
+  function onCakeCut(e) {
+    if (!cakeSec.classList.contains('active-section')) return;
+    if (cakeCut) return;
+    showGenderReveal();
+  }
+
+  // ----- setup event listener on the image -----
+  function initCakeCuttingEvents() {
+    cakeImage.removeEventListener('click', onCakeCut);
+    cakeImage.removeEventListener('touchstart', onCakeCut);
+    cakeImage.addEventListener('click', onCakeCut);
+    cakeImage.addEventListener('touchstart', onCakeCut, { passive: false });
+  }
+
+  // ----- show cake cutting screen (after loading) -----
+  function showCakeCutting() {
+    landingSec.classList.remove('active-section');
+    namesSec.classList.remove('active-section');
+    loadingSec.classList.remove('active-section');
+    cakeSec.classList.add('active-section');
+    cakeCut = false;
+    initCakeCuttingEvents();
+  }
+
+  // ----- loading animation (mixing + baking) -----
+  function startMixingAndBaking() {
+    if (loadingTimeout) clearTimeout(loadingTimeout);
+    progressFill.style.width = '0%';
+    bakingStatusSpan.innerText = "🥄 dang tron bot 🥄";
+    const steps = [
+      { text: "🥣 dang danh trung va duong 🥣", width: 20 },
+      { text: "🍰 dang them bot cho no beo 🍰", width: 45 },
+      { text: "🎂 dang nuong banh ausaddqdn 🥄", width: 70 },
+      { text: "✨ sap xong r 🥄", width: 95 },
+      { text: "🎉 ok banh chin r may con khom gia 🎉", width: 100 }
+    ];
+    let currentStepIdx = 0;
+    function updateProgress() {
+      if (currentStepIdx < steps.length) {
+        const stepData = steps[currentStepIdx];
+        bakingStatusSpan.innerText = stepData.text;
+        progressFill.style.width = stepData.width + '%';
+        currentStepIdx++;
+        setTimeout(updateProgress, 550);
+      } else {
+        if (loadingTimeout) clearTimeout(loadingTimeout);
+        loadingTimeout = setTimeout(() => {
+          showCakeCutting();
+        }, 400);
+      }
+    }
+    updateProgress();
+  }
+
+  // ----- go to loading screen from names -----
+  function goToLoading() {
+    const mom = momInput.value.trim();
+    const dad = dadInput.value.trim();
+    if (mom === '' || dad === '') {
+      alert("m ko dc de con matcha matme!!! 💕");
+      return;
+    }
+    currentMomName = mom;
+    currentDadName = dad;
+    landingSec.classList.remove('active-section');
+    namesSec.classList.remove('active-section');
+    loadingSec.classList.add('active-section');
+    cakeSec.classList.remove('active-section');
+    startMixingAndBaking();
+  }
+
+  // ----- from landing to names page & start background music -----
+  function startExperience() {
+    if (bgMusic) {
+      bgMusic.play().catch(e => console.log("audio play needed user interaction"));
+    }
+    landingSec.classList.remove('active-section');
+    namesSec.classList.add('active-section');
+    loadingSec.classList.remove('active-section');
+    cakeSec.classList.remove('active-section');
+    momInput.value = '';
+    dadInput.value = '';
+    currentMomName = '';
+    currentDadName = '';
+    if (!bgMusic) {
+      bgMusic = new Audio('https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=happy-ukulele-14598.mp3');
+      bgMusic.loop = true;
+      bgMusic.volume = 0.4;
+      bgMusic.load();
+      bgMusic.play().catch(e=>console.log("play error", e));
+    } else {
+      if (bgMusic.paused) bgMusic.play().catch(e=>console.log("play again", e));
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('active-modal');
+  }
+
+  function initAudio() {
+    bgMusic = new Audio('https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=happy-ukulele-14598.mp3');
+    bgMusic.loop = true;
+    bgMusic.volume = 0.35;
+    bgMusic.preload = 'auto';
+  }
+
+  // ----- event bindings -----
+  startBtn.addEventListener('click', startExperience);
+  continueMixBtn.addEventListener('click', goToLoading);
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // preload audio
+  initAudio();
+</script>
+</body>
+</html>
